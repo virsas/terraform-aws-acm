@@ -20,7 +20,7 @@ A Terraform module for managing AWS Certificate Manager (ACM) SSL/TLS certificat
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | `>= 1.0` |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | `>= 5.8, < 7.0` |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | `>= 6.0, < 7.0` |
 
 ---
 
@@ -28,8 +28,8 @@ A Terraform module for managing AWS Certificate Manager (ACM) SSL/TLS certificat
 
 | Name | Version | Notes |
 |------|---------|-------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | `>= 5.8, < 7.0` | Primary provider for ACM resources. |
-| <a name="provider_aws.master_provider"></a> [aws.master_provider](#provider\_aws.master\_provider) | `>= 5.8, < 7.0` | Provider alias used to create Route53 DNS validation records. |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | `>= 6.0, < 7.0` | Primary provider for ACM resources. |
+| <a name="provider_aws.master_provider"></a> [aws.master_provider](#provider\_aws.master\_provider) | `>= 6.0, < 7.0` | Provider alias used to create Route53 DNS validation records. |
 
 > [!NOTE]  
 > This module requires passing the `aws.master_provider` provider explicitly via `providers = { aws.master_provider = aws }` or using a dedicated provider configuration for cross-account Route53 zone management.
@@ -48,7 +48,7 @@ provider "aws" {
 }
 
 module "acm" {
-  source = "git::https://github.com/virsas/terraform-aws-acm.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-acm.git?ref=v3.0"
 
   providers = {
     aws.master_provider = aws
@@ -74,7 +74,7 @@ provider "aws" {
 }
 
 module "acm_email" {
-  source = "git::https://github.com/virsas/terraform-aws-acm.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-acm.git?ref=v3.0"
 
   providers = {
     aws.master_provider = aws
@@ -103,7 +103,7 @@ provider "aws" {
 }
 
 module "acm_import" {
-  source = "git::https://github.com/virsas/terraform-aws-acm.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-acm.git?ref=v3.0"
 
   providers = {
     aws.master_provider = aws
@@ -128,7 +128,7 @@ provider "aws" {
 }
 
 module "acm_wildcard" {
-  source = "git::https://github.com/virsas/terraform-aws-acm.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-acm.git?ref=v3.0"
 
   providers = {
     aws.master_provider = aws
